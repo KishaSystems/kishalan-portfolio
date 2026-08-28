@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kishalan Arunasalam — Backend Developer &amp; Software Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #12141a;
+      --panel: #181c24;
+      --panel-2: #1e232d;
+      --line: #2a3040;
+      --text: #e7e9ee;
+      --muted: #8b93a7;
+      --muted-dim: #5b6274;
+      --amber: #eaa64d;
+      --amber-dim: #a97a3c;
+      --green: #4ade80;
+      --red: #f0654d;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --sans: 'Inter', -apple-system, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      background-attachment: fixed;
+      background-position: center top;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(234, 166, 77, 0.08), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background: var(--amber);
+      color: #12141a;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    /* ---------- NAV ---------- */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(18, 20, 26, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.35;
+      }
+    }
+
+    nav.links {
+      display: flex;
+      gap: 26px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    nav.links a:hover {
+      color: var(--amber);
+    }
+
+    @media (max-width:640px) {
+      nav.links {
+        display: none;
+      }
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      padding: 90px 0 60px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 52px;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-avatar {
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .hero-avatar img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--amber);
+      box-shadow: 0 0 0 6px rgba(234,166,77,0.12), 0 0 32px rgba(234,166,77,0.18);
+      display: block;
+      filter: saturate(0.9);
+      transition: box-shadow .3s, filter .3s;
+    }
+
+    .hero-avatar img:hover {
+      box-shadow: 0 0 0 6px rgba(234,166,77,0.22), 0 0 48px rgba(234,166,77,0.32);
+      filter: saturate(1.05);
+    }
+
+    .hero-avatar::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px dashed rgba(234,166,77,0.25);
+      animation: spin 18s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 640px) {
+      .hero-inner {
+        flex-direction: column-reverse;
+        gap: 28px;
+        align-items: flex-start;
+      }
+      .hero-avatar img {
+        width: 130px;
+        height: 130px;
+      }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 6px 12px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .status-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 58px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    h1 .accent {
+      color: var(--amber);
+    }
+
+    .role-line {
+      font-family: var(--mono);
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .role-line .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      background: var(--amber);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .lede {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 34px;
+    }
+
+    .lede strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 46px;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 13px;
+      padding: 11px 20px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color .15s, background .15s;
+    }
+
+    .btn.primary {
+      background: var(--amber);
+      color: #181205;
+      border-color: var(--amber);
+      font-weight: 600;
+    }
+
+    .btn.primary:hover {
+      background: #f4b768;
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--amber-dim);
+      color: var(--amber);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .stat {
+      padding: 18px 16px;
+      border-right: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat .num {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .stat .label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    @media (max-width:640px) {
+      .stat-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stat {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat:nth-child(2) {
+        border-right: none;
+      }
+    }
+
+    /* ---------- SECTION SHELL ---------- */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted-dim);
+    }
+
+    /* ---------- EXPERIENCE ---------- */
+    .log {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .log-entry {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .log-entry:first-child {
+      border-top: none;
+    }
+
+    .log-time {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber-dim);
+      padding-top: 2px;
+    }
+
+    .log-role {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    .log-org {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .log-body ul {
+      list-style: none;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .log-body li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 6px;
+    }
+
+    .log-body li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+    }
+
+    @media (max-width:640px) {
+      .log-entry {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    /* ---------- SKILLS ---------- */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width:640px) {
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .skill-card h3 {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 13px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      padding: 6px 11px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    /* ---------- PROJECT ---------- */
+    .project-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .project-header {
+      padding: 22px 26px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .project-header h3 {
+      font-size: 19px;
+      margin-bottom: 4px;
+    }
+
+    .project-header .org {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--green);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      background: rgba(74, 222, 128, 0.08);
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .project-body {
+      padding: 22px 26px;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width:640px) {
+      .metric-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .metric {
+      background: var(--panel-2);
+      padding: 14px;
+      font-family: var(--mono);
+    }
+
+    .metric .k {
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .metric .v {
+      font-size: 13px;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 20px;
+    }
+
+    @media (max-width:640px) {
+      .feature-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-list li {
+      font-size: 14px;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+      font-size: 12px;
+    }
+
+    /* ---------- PROFILE SUMMARY ---------- */
+    .summary-block {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-block::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--amber), transparent);
+    }
+
+    .summary-block p {
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.75;
+      max-width: 700px;
+    }
+
+    .summary-block p strong {
+      color: var(--text);
+    }
+
+    /* ---------- EDUCATION ---------- */
+    .edu-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .edu-entry {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .edu-entry:first-child {
+      border-top: none;
+    }
+
+    .edu-year {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber-dim);
+      padding-top: 2px;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    .edu-inst {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .edu-note {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width:640px) {
+      .edu-entry {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    /* ---------- LANGUAGES ---------- */
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .lang-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 160px;
+    }
+
+    .lang-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .lang-level {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* ---------- REFERENCES ---------- */
+    .ref-block {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ref-block .icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .ref-block p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* ---------- DOWNLOAD CV ---------- */
+    .cv-download-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* ---------- CERTIFICATIONS ---------- */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width:640px) {
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cert-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cert-card .name {
+      font-weight: 600;
+      font-size: 14.5px;
+      margin-bottom: 3px;
+    }
+
+    .cert-card .issuer {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .cert-card .date {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted-dim);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    /* ---------- ACTIVITY TERMINAL ---------- */
+    .terminal {
+      background: #0d0f13;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .terminal-bar span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .terminal-bar .r {
+      background: #f0654d;
+    }
+
+    .terminal-bar .y {
+      background: #eaa64d;
+    }
+
+    .terminal-bar .g {
+      background: #4ade80;
+    }
+
+    .terminal-bar .title {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+
+    .terminal-body {
+      padding: 20px 22px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #a9b1c3;
+    }
+
+    .terminal-body .line {
+      margin-bottom: 9px;
+    }
+
+    .terminal-body .prompt {
+      color: var(--green);
+    }
+
+    .terminal-body .path {
+      color: var(--amber);
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 44px 36px;
+      text-align: center;
+    }
+
+    .contact-panel h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      max-width: 460px;
+      margin: 0 auto 28px;
+    }
+
+    .contact-grid {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      padding: 30px 0 60px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted-dim);
+    }
+
+    .fill-in {
+      color: var(--amber-dim);
+      border-bottom: 1px dashed var(--amber-dim);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="dot"></span> AK_SYSTEMS</div>
+      <nav class="links">
+        <a href="#summary">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#project">Project</a>
+        <a href="#certs">Certs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero" style="border-bottom:none;">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="status-pill"><span class="dot"></span> OPEN TO BACKEND &amp; SOFTWARE ENGINEERING ROLES</div>
+          <h1>Kishalan <span class="accent">Arunasalam</span></h1>
+          <div class="role-line">backend_developer / software_engineer / cloud_enthusiast<span class="cursor"></span></div>
+          <p class="lede">
+            <strong>BSc (Hons) Information Technology</strong> student at the University of Moratuwa,
+            focused on <strong>software engineering, backend development, cloud platforms, and web applications</strong>.
+            I like building things that work at scale — from clean REST APIs and server-side logic
+            to cloud-connected IoT systems.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn primary">Get in touch</a>
+            <a href="#project" class="btn ghost">View project</a>
+            <a href="https://www.linkedin.com/in/kishalan-arunasalam-239274356" class="btn ghost" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/KishaSystems" class="btn ghost" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              GitHub
+            </a>
+          </div>
+          <div class="cv-download-row">
+            <a href="Kishalan_Arunasalam_CV_Final.pdf" download class="btn ghost">⬇ Download CV (PDF)</a>
+          </div>
+        </div>
+        <div class="hero-avatar">
+          <img src="IMG-20250828-WA0060.jpg" alt="Kishalan Arunasalam">
+        </div>
+      </div>
+      <div class="stat-row" style="margin-top: 40px;">
+        <div class="stat">
+          <div class="num">5+</div>
+          <div class="label">Certifications</div>
+        </div>
+        <div class="stat">
+          <div class="num">1yr+</div>
+          <div class="label">Backend Dev exp.</div>
+        </div>
+        <div class="stat">
+          <div class="num">1</div>
+          <div class="label">IoT system shipped</div>
+        </div>
+        <div class="stat">
+          <div class="num">5</div>
+          <div class="label">TryHackMe rooms</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE SUMMARY -->
+    <section id="summary">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">About Me</div>
+          <div class="section-title">Profile Summary</div>
+        </div>
+      </div>
+      <div class="summary-block">
+        <p>
+          <strong>BSc (Hons) Information Technology</strong> student at the University of Moratuwa with a strong interest in
+          <strong>software engineering and backend development</strong>.
+          Hands-on experience in <strong>software development, debugging, cloud platforms, and embedded systems</strong>
+          through academic projects and professional training. Familiar with building and maintaining applications,
+          resolving technical issues, and working collaboratively on team-based software projects.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Work Log</div>
+          <div class="section-title">Experience</div>
+        </div>
+        <div class="section-tag">chronological, most recent first</div>
+      </div>
+      <div class="log">
+        <div class="log-entry">
+          <div class="log-time">ONGOING<br>1+ YEAR</div>
+          <div class="log-body">
+            <div class="log-role">Backend Developer &amp; IT Support</div>
+            <div class="log-org">Morasprit · Part-time</div>
+            <ul>
+              <li>Contributed to the development and maintenance of web application features, working across backend and frontend components.</li>
+              <li>Implemented new features, resolved bugs, and improved existing functionality based on project requirements.</li>
+              <li>Collaborated with team members during development, debugging, testing, and ongoing application maintenance.</li>
+              <li>Provided technical troubleshooting and support when required alongside software development responsibilities.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="log-entry">
+          <div class="log-time">2026</div>
+          <div class="log-body">
+            <div class="log-role">Student Volunteer Coordinator</div>
+            <div class="log-org">Fit Sixers Event · University of Moratuwa (with Cambio Software Pvt Ltd)</div>
+            <ul>
+              <li>Coordinated on behalf of Cambio Software for an inter-university event, connecting with students and
+                supporting on-the-ground logistics.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Academic</div>
+          <div class="section-title">Education</div>
+        </div>
+        <div class="section-tag">most recent first</div>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-entry">
+          <div class="edu-year">2023 –<br>PRESENT</div>
+          <div>
+            <div class="edu-degree">BSc (Hons) in Information Technology</div>
+            <div class="edu-inst">University of Moratuwa, Sri Lanka</div>
+            <div class="edu-note">Focus Areas: Software Engineering, Backend Development, Web Applications, API Development, Database Systems, Cloud Computing, DevOps.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Capabilities</div>
+          <div class="section-title">Skills</div>
+        </div>
+        <div class="section-tag">grouped by domain</div>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-card">
+          <h3>Backend Development</h3>
+          <div class="chip-row">
+            <span class="chip">Python</span>
+            <span class="chip">REST APIs</span>
+            <span class="chip">Server-side Dev</span>
+            <span class="chip">SQL Fundamentals</span>
+            <span class="chip">Database Management</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Frontend</h3>
+          <div class="chip-row">
+            <span class="chip">React.js</span>
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">Web Design</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Cloud &amp; DevOps</h3>
+          <div class="chip-row">
+            <span class="chip">Firebase</span>
+            <span class="chip">Git / GitHub</span>
+            <span class="chip">DevOps Fundamentals</span>
+            <span class="chip">CI/CD Basics</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Cybersecurity &amp; Systems</h3>
+          <div class="chip-row">
+            <span class="chip">Secure Coding</span>
+            <span class="chip">Web Security</span>
+            <span class="chip">Penetration Testing Basics</span>
+            <span class="chip">Networking Fundamentals</span>
+            <span class="chip">Windows &amp; Linux</span>
+            <span class="chip">ESP32 / IoT</span>
+            <span class="chip">PCB Design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT -->
+    <section id="project">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Case File</div>
+          <div class="section-title">Featured Project</div>
+        </div>
+        <div class="section-tag">university team project</div>
+      </div>
+      <div class="project-card">
+        <div class="project-header">
+          <div>
+            <h3>IoT-Based Air Quality Monitoring System</h3>
+            <div class="org">Team RED · Group 40 · University of Moratuwa</div>
+          </div>
+          <div class="status-badge">● SYSTEM ONLINE</div>
+        </div>
+        <div class="project-body">
+          <p>
+            A real-time air quality monitoring system built on <strong>ESP32</strong>, tracking
+            <strong>CO₂, PM2.5, VOC, NOx, temperature and humidity</strong>. Combines IoT hardware,
+            a custom PCB, cloud storage via Firebase, a live web dashboard, and an AI/ML model —
+            all powered by solar energy.
+          </p>
+          <div class="metric-grid">
+            <div class="metric">
+              <div class="k">Platform</div>
+              <div class="v">ESP32</div>
+            </div>
+            <div class="metric">
+              <div class="k">Sensors</div>
+              <div class="v">CO₂ · PM2.5 · VOC · NOx · Temp · Humidity</div>
+            </div>
+            <div class="metric">
+              <div class="k">Storage</div>
+              <div class="v">Firebase</div>
+            </div>
+            <div class="metric">
+              <div class="k">Power</div>
+              <div class="v">Solar</div>
+            </div>
+            <div class="metric">
+              <div class="k">ML Output</div>
+              <div class="v">Safe / Moderate / Harmful</div>
+            </div>
+            <div class="metric">
+              <div class="k">Team</div>
+              <div class="v">Team RED · Group 40</div>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li>Custom PCB design &amp; hardware integration</li>
+            <li>Sensor calibration and data validation</li>
+            <li>Firebase cloud data storage</li>
+            <li>Real-time live web dashboard</li>
+            <li>AI/ML air-quality classification model</li>
+            <li>Safe / Moderate / Harmful output tiers</li>
+            <li>Fully solar-powered operation</li>
+            <li>End-to-end system from hardware to cloud</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certs">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Verified</div>
+          <div class="section-title">Certifications</div>
+        </div>
+        <div class="section-tag">issuer, then issue date</div>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div>
+            <div class="name">The Cybersecurity Threat Landscape</div>
+            <div class="issuer">Microsoft</div>
+          </div>
+          <div class="date">FEB 2026</div>
+        </div>
+        <div class="cert-card">
+          <div>
+            <div class="name">Developing Secure Software (LFD121)</div>
+            <div class="issuer">The Linux Foundation</div>
+          </div>
+          <div class="date">AUG 2026</div>
+        </div>
+        <div class="cert-card">
+          <div>
+            <div class="name">Software Engineering and Coding</div>
+            <div class="issuer">IBM</div>
+          </div>
+          <div class="date">AUG 2026</div>
+        </div>
+        <div class="cert-card">
+          <div>
+            <div class="name">Python for Beginners</div>
+            <div class="issuer">University of Moratuwa</div>
+          </div>
+          <div class="date">MAR 2025</div>
+        </div>
+        <div class="cert-card">
+          <div>
+            <div class="name">Web Design for Essentials</div>
+            <div class="issuer">University of Moratuwa</div>
+          </div>
+          <div class="date">MAR 2025</div>
+        </div>
+        <div class="cert-card">
+          <div>
+            <div class="name">BSc (Hons) Information Technology</div>
+            <div class="issuer">University of Moratuwa</div>
+          </div>
+          <div class="date">IN PROGRESS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section id="languages">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Communication</div>
+          <div class="section-title">Languages</div>
+        </div>
+      </div>
+      <div class="lang-row">
+        <div class="lang-card">
+          <div class="lang-name">English</div>
+          <div class="lang-level">Professional</div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Tamil</div>
+          <div class="lang-level">Native</div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Sinhala</div>
+          <div class="lang-level">Conversational</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY LOG -->
+    <section id="activity">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Ongoing</div>
+          <div class="section-title">Training &amp; Activity Log</div>
+        </div>
+        <div class="section-tag">competitions, training, events</div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="r"></span><span class="y"></span><span class="g"></span>
+          <span class="title">activity_log.sh</span>
+        </div>
+        <div class="terminal-body">
+          <div class="line"><span class="prompt">$</span> run <span
+              class="path">tryhackme/pentesting-fundamentals</span> — completed</div>
+          <div class="line"><span class="prompt">$</span> run <span
+              class="path">tryhackme/offensive-security-intro</span> — completed</div>
+          <div class="line"><span class="prompt">$</span> run <span class="path">tryhackme/sql-injection</span> —
+            completed</div>
+          <div class="line"><span class="prompt">$</span> run <span
+              class="path">tryhackme/ai-threat-modelling-assessment</span> — completed</div>
+          <div class="line"><span class="prompt">$</span> run <span
+              class="path">tryhackme/ai-security-path-ticketing-event</span> — completed</div>
+          <div class="line"><span class="prompt">$</span> join <span class="path">operation-heist-2026/ctf</span> —
+            participant, HACK KAP (PVT) LTD</div>
+          <div class="line"><span class="prompt">$</span> attend <span class="path">cyber-summit-2026</span> — USJ ISACA
+            Student Group, Jun 2026</div>
+          <div class="line"><span class="prompt">$</span> attend <span
+              class="path">deploy-sprint-devops-hackathon-2026</span> — Knurdz &amp; Leo Club, Univ. of Moratuwa</div>
+          <div class="line"><span class="prompt">$</span> result <span class="path">cryptx-2.0</span> — Top Performer,
+            Univ. of Sri Jayewardenepura</div>
+          <div class="line"><span class="prompt">$</span> mv <span class="path">volunteer/fit-sixers-event</span> — Student Coordinator, Univ. of Moratuwa &amp; Cambio Software Pvt Ltd</div>
+          <div class="line"><span class="prompt">$</span><span class="cursor"
+              style="display:inline-block;width:8px;height:14px;background:#4ade80;margin-left:6px;vertical-align:middle;animation:blink 1s step-end infinite;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section id="references">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Verified</div>
+          <div class="section-title">References</div>
+        </div>
+      </div>
+      <div class="ref-block">
+        <div class="icon">📋</div>
+        <p>Professional and academic references are <strong>available upon request</strong>. Please reach out via the
+          contact section below or connect on LinkedIn.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="border-bottom:none;">
+      <div class="contact-panel">
+        <div class="eyebrow">Uplink</div>
+        <h2>Let's talk</h2>
+        <p>
+          Open to backend development and software engineering roles. Reach out directly, or connect on LinkedIn or GitHub.
+        </p>
+        <div class="contact-grid">
+          <a href="mailto:arunasalamkishalan@gmail.com" class="btn primary">✉ arunasalamkishalan@gmail.com</a>
+          <a href="tel:+94743051797" class="btn ghost">📞 +94 74 305 1797</a>
+          <a href="https://www.linkedin.com/in/kishalan-arunasalam-239274356" class="btn ghost" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/KishaSystems" class="btn ghost" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            GitHub
+          </a>
+        </div>
+        <p style="margin-top:20px; font-size:13px;">📍 Murugan Kovil Road, Kiran, Batticaloa, Sri Lanka</p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    Kishalan Arunasalam · Batticaloa, Sri Lanka · built &amp; maintained like a system worth trusting
+  </footer>
+
+</body>
+
+</html>
