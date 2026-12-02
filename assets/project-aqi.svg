@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">IoT air quality monitoring system illustration</title>
+  <desc id="desc">An abstract ESP32 board connected to sensor waves, cloud storage, and a prediction gauge.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset=".55" stop-color="#101D31"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B3652"/>
+      <stop offset="1" stop-color="#0F2338"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#A5B4C7" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <circle cx="870" cy="390" r="310" fill="url(#glow)"/>
+
+  <g font-family="'JetBrains Mono', 'Fira Code', monospace" fill="#A5B4C7">
+    <text x="64" y="72" font-size="13" letter-spacing="2.5" fill="#22D3EE">TEAM RED / GROUP 40</text>
+    <text x="64" y="96" font-size="11" letter-spacing="1.8" fill="#6F8299">UNIVERSITY OF MORATUWA</text>
+    <text x="1136" y="72" font-size="11" text-anchor="end" letter-spacing="1.8" fill="#6F8299">IOT / ENVIRONMENT</text>
+    <text x="1136" y="96" font-size="11" text-anchor="end" letter-spacing="1.8" fill="#6F8299">SYSTEM ARCHITECTURE</text>
+  </g>
+
+  <g transform="translate(92 176)">
+    <rect x="0" y="0" width="400" height="330" rx="26" fill="url(#board)" stroke="#315270"/>
+    <rect x="28" y="28" width="344" height="274" rx="16" fill="none" stroke="#3B82F6" stroke-opacity=".2"/>
+    <g fill="#22D3EE" opacity=".6">
+      <rect x="22" y="44" width="8" height="20" rx="2"/><rect x="22" y="82" width="8" height="20" rx="2"/>
+      <rect x="22" y="120" width="8" height="20" rx="2"/><rect x="22" y="158" width="8" height="20" rx="2"/>
+      <rect x="22" y="196" width="8" height="20" rx="2"/><rect x="22" y="234" width="8" height="20" rx="2"/>
+      <rect x="370" y="44" width="8" height="20" rx="2"/><rect x="370" y="82" width="8" height="20" rx="2"/>
+      <rect x="370" y="120" width="8" height="20" rx="2"/><rect x="370" y="158" width="8" height="20" rx="2"/>
+      <rect x="370" y="196" width="8" height="20" rx="2"/><rect x="370" y="234" width="8" height="20" rx="2"/>
+    </g>
+    <rect x="118" y="92" width="164" height="146" rx="12" fill="#0A1422" stroke="#3B82F6" stroke-opacity=".5"/>
+    <rect x="142" y="116" width="116" height="98" rx="7" fill="#132A42"/>
+    <g stroke="#22D3EE" stroke-width="2" opacity=".8">
+      <path d="M154 137h92M154 152h64M154 167h82M154 182h48"/>
+    </g>
+    <g fill="#3B82F6">
+      <circle cx="104" cy="70" r="5"/><circle cx="296" cy="70" r="5"/>
+      <circle cx="104" cy="260" r="5"/><circle cx="296" cy="260" r="5"/>
+    </g>
+    <path d="M330 108c46-30 88-24 126 6" fill="none" stroke="#22D3EE" stroke-width="2" stroke-dasharray="5 7" opacity=".5"/>
+    <path d="M330 220c46 30 88 24 126-6" fill="none" stroke="#3B82F6" stroke-width="2" stroke-dasharray="5 7" opacity=".5"/>
+    <text x="200" y="300" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" letter-spacing="2" fill="#A5B4C7">ESP32</text>
+  </g>
+
+  <g transform="translate(690 210)" stroke-linecap="round">
+    <circle cx="180" cy="190" r="180" fill="#0A1422" stroke="#26374D"/>
+    <circle cx="180" cy="190" r="156" fill="none" stroke="#1E3A57" stroke-width="2"/>
+    <circle cx="180" cy="190" r="122" fill="none" stroke="#22D3EE" stroke-opacity=".18" stroke-width="18"/>
+    <path d="M66 270a160 160 0 0 1 15-196" fill="none" stroke="#3B82F6" stroke-width="9" opacity=".8"/>
+    <path d="M180 34a156 156 0 0 1 134 78" fill="none" stroke="#22D3EE" stroke-width="9" opacity=".8"/>
+    <circle cx="180" cy="34" r="8" fill="#22D3EE"/>
+    <circle cx="328" cy="190" r="6" fill="#3B82F6"/>
+    <text x="180" y="172" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" letter-spacing="3" fill="#A5B4C7">AIR QUALITY</text>
+    <text x="180" y="222" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="42" font-weight="600" fill="#F8FAFC">MONITOR</text>
+    <text x="180" y="262" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="2" fill="#22D3EE">AI / ML PREDICTION</text>
+    <g fill="#22D3EE">
+      <circle cx="72" cy="372" r="4"/><circle cx="112" cy="372" r="4"/><circle cx="152" cy="372" r="4"/>
+      <circle cx="192" cy="372" r="4"/><circle cx="232" cy="372" r="4" opacity=".5"/><circle cx="272" cy="372" r="4" opacity=".3"/>
+    </g>
+  </g>
+
+  <g transform="translate(690 505)">
+    <rect x="0" y="0" width="430" height="82" rx="14" fill="#101D31" stroke="#26374D"/>
+    <text x="22" y="28" font-family="'JetBrains Mono', monospace" font-size="10" letter-spacing="2" fill="#6F8299">DATA PATH</text>
+    <g font-family="'JetBrains Mono', monospace" font-size="12" fill="#D6E2F0">
+      <text x="22" y="56">SENSORS</text>
+      <text x="124" y="56" fill="#22D3EE">→</text>
+      <text x="154" y="56">FIREBASE</text>
+      <text x="268" y="56" fill="#22D3EE">→</text>
+      <text x="298" y="56">DASHBOARD</text>
+    </g>
+  </g>
+
+  <g transform="translate(64 674)" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1.5" fill="#A5B4C7">
+    <rect x="0" y="0" width="120" height="34" rx="17" fill="#152238" stroke="#26374D"/><text x="60" y="22" text-anchor="middle">ESP32</text>
+    <rect x="132" y="0" width="150" height="34" rx="17" fill="#152238" stroke="#26374D"/><text x="207" y="22" text-anchor="middle">ENV SENSORS</text>
+    <rect x="294" y="0" width="136" height="34" rx="17" fill="#152238" stroke="#26374D"/><text x="362" y="22" text-anchor="middle">FIREBASE</text>
+    <rect x="442" y="0" width="156" height="34" rx="17" fill="#152238" stroke="#26374D"/><text x="520" y="22" text-anchor="middle">WEB DASHBOARD</text>
+  </g>
+
+  <path d="M64 600h250" stroke="#26374D"/>
+  <text x="64" y="628" font-family="'JetBrains Mono', monospace" font-size="10" letter-spacing="2" fill="#6F8299">HARDWARE / CLOUD / INTERFACE</text>
+</svg>

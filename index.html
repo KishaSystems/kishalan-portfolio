@@ -1,1354 +1,1089 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kishalan Arunasalam — Backend Developer &amp; Software Engineering</title>
+  <meta name="theme-color" content="#0B1220">
+  <meta name="color-scheme" content="dark">
+
+  <title>Kishalan Arunasalam — Cybersecurity, Open Source &amp; Web Development</title>
+  <meta name="description" content="Portfolio of Kishalan Arunasalam, an Information Technology undergraduate at the University of Moratuwa focused on cybersecurity, digital forensics, secure web application development, and open-source contributions to WSO2 Agent Manager.">
+  <meta name="author" content="Kishalan Arunasalam">
+  <link rel="canonical" href="https://kishalan-portfolio.vercel.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kishalan Arunasalam">
+  <meta property="og:title" content="Kishalan Arunasalam — Building Secure Digital Experiences">
+  <meta property="og:description" content="IT undergraduate at the University of Moratuwa focused on cybersecurity, digital forensics, secure web application development, and open-source contributions.">
+  <meta property="og:url" content="https://kishalan-portfolio.vercel.app/">
+  <meta property="og:image" content="https://kishalan-portfolio.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kishalan Arunasalam — IT Undergraduate, Cybersecurity, Web Development">
+  <meta property="og:locale" content="en_LK">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kishalan Arunasalam — Building Secure Digital Experiences">
+  <meta name="twitter:description" content="IT undergraduate at the University of Moratuwa focused on cybersecurity, digital forensics, secure web application development, and open-source contributions.">
+  <meta name="twitter:image" content="https://kishalan-portfolio.vercel.app/assets/og-image.png">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <style>
-    :root {
-      --bg: #12141a;
-      --panel: #181c24;
-      --panel-2: #1e232d;
-      --line: #2a3040;
-      --text: #e7e9ee;
-      --muted: #8b93a7;
-      --muted-dim: #5b6274;
-      --amber: #eaa64d;
-      --amber-dim: #a97a3c;
-      --green: #4ade80;
-      --red: #f0654d;
-      --mono: 'JetBrains Mono', ui-monospace, monospace;
-      --sans: 'Inter', -apple-system, sans-serif;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.6;
-      background-image:
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 48px 48px;
-      background-attachment: fixed;
-      background-position: center top;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(234, 166, 77, 0.08), transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    ::selection {
-      background: var(--amber);
-      color: #12141a;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--amber);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--amber);
-    }
-
-    /* ---------- NAV ---------- */
-    header.nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(18, 20, 26, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-inner {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.06em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      animation: pulse 2.4s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-
-      0%,
-      100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0.35;
-      }
-    }
-
-    nav.links {
-      display: flex;
-      gap: 26px;
-      font-family: var(--mono);
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    nav.links a:hover {
-      color: var(--amber);
-    }
-
-    @media (max-width:640px) {
-      nav.links {
-        display: none;
-      }
-    }
-
-    /* ---------- HERO ---------- */
-    .hero {
-      padding: 90px 0 60px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero-inner {
-      display: flex;
-      align-items: center;
-      gap: 52px;
-    }
-
-    .hero-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .hero-avatar {
-      flex-shrink: 0;
-      position: relative;
-    }
-
-    .hero-avatar img {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      border: 2px solid var(--amber);
-      box-shadow: 0 0 0 6px rgba(234,166,77,0.12), 0 0 32px rgba(234,166,77,0.18);
-      display: block;
-      filter: saturate(0.9);
-      transition: box-shadow .3s, filter .3s;
-    }
-
-    .hero-avatar img:hover {
-      box-shadow: 0 0 0 6px rgba(234,166,77,0.22), 0 0 48px rgba(234,166,77,0.32);
-      filter: saturate(1.05);
-    }
-
-    .hero-avatar::after {
-      content: "";
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 1px dashed rgba(234,166,77,0.25);
-      animation: spin 18s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @media (max-width: 640px) {
-      .hero-inner {
-        flex-direction: column-reverse;
-        gap: 28px;
-        align-items: flex-start;
-      }
-      .hero-avatar img {
-        width: 130px;
-        height: 130px;
-      }
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--green);
-      background: rgba(74, 222, 128, 0.08);
-      border: 1px solid rgba(74, 222, 128, 0.3);
-      padding: 6px 12px;
-      border-radius: 100px;
-      margin-bottom: 28px;
-    }
-
-    .status-pill .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      animation: pulse 2.4s ease-in-out infinite;
-    }
-
-    h1 {
-      font-size: clamp(34px, 6vw, 58px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-      margin-bottom: 14px;
-    }
-
-    h1 .accent {
-      color: var(--amber);
-    }
-
-    .role-line {
-      font-family: var(--mono);
-      font-size: 16px;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    .role-line .cursor {
-      display: inline-block;
-      width: 8px;
-      height: 16px;
-      background: var(--amber);
-      margin-left: 4px;
-      vertical-align: middle;
-      animation: blink 1s step-end infinite;
-    }
-
-    @keyframes blink {
-      50% {
-        opacity: 0;
-      }
-    }
-
-    .lede {
-      max-width: 640px;
-      color: var(--muted);
-      font-size: 16px;
-      margin-bottom: 34px;
-    }
-
-    .lede strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 46px;
-    }
-
-    .btn {
-      font-family: var(--mono);
-      font-size: 13px;
-      padding: 11px 20px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: border-color .15s, background .15s;
-    }
-
-    .btn.primary {
-      background: var(--amber);
-      color: #181205;
-      border-color: var(--amber);
-      font-weight: 600;
-    }
-
-    .btn.primary:hover {
-      background: #f4b768;
-    }
-
-    .btn.ghost:hover {
-      border-color: var(--amber-dim);
-      color: var(--amber);
-    }
-
-    .stat-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .stat {
-      padding: 18px 16px;
-      border-right: 1px solid var(--line);
-      background: var(--panel);
-    }
-
-    .stat:last-child {
-      border-right: none;
-    }
-
-    .stat .num {
-      font-family: var(--mono);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--amber);
-    }
-
-    .stat .label {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-top: 4px;
-    }
-
-    @media (max-width:640px) {
-      .stat-row {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .stat {
-        border-bottom: 1px solid var(--line);
-      }
-
-      .stat:nth-child(2) {
-        border-right: none;
-      }
-    }
-
-    /* ---------- SECTION SHELL ---------- */
-    section {
-      padding: 64px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 32px;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .section-tag {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted-dim);
-    }
-
-    /* ---------- EXPERIENCE ---------- */
-    .log {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .log-entry {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 20px;
-      padding: 22px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .log-entry:first-child {
-      border-top: none;
-    }
-
-    .log-time {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--amber-dim);
-      padding-top: 2px;
-    }
-
-    .log-role {
-      font-weight: 700;
-      font-size: 16px;
-      margin-bottom: 2px;
-    }
-
-    .log-org {
-      font-family: var(--mono);
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .log-body ul {
-      list-style: none;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-
-    .log-body li {
-      position: relative;
-      padding-left: 16px;
-      margin-bottom: 6px;
-    }
-
-    .log-body li::before {
-      content: "›";
-      position: absolute;
-      left: 0;
-      color: var(--amber);
-    }
-
-    @media (max-width:640px) {
-      .log-entry {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-    }
-
-    /* ---------- SKILLS ---------- */
-    .skill-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width:640px) {
-      .skill-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .skill-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 18px 20px;
-    }
-
-    .skill-card h3 {
-      font-family: var(--mono);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--amber);
-      margin-bottom: 12px;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      font-size: 13px;
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      padding: 6px 11px;
-      border-radius: 6px;
-      color: var(--text);
-    }
-
-    /* ---------- PROJECT ---------- */
-    .project-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .project-header {
-      padding: 22px 26px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .project-header h3 {
-      font-size: 19px;
-      margin-bottom: 4px;
-    }
-
-    .project-header .org {
-      font-family: var(--mono);
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .status-badge {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--green);
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      background: rgba(74, 222, 128, 0.08);
-      padding: 5px 10px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .project-body {
-      padding: 22px 26px;
-    }
-
-    .project-body p {
-      color: var(--muted);
-      font-size: 14.5px;
-      margin-bottom: 18px;
-    }
-
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width:640px) {
-      .metric-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .metric {
-      background: var(--panel-2);
-      padding: 14px;
-      font-family: var(--mono);
-    }
-
-    .metric .k {
-      font-size: 10.5px;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .metric .v {
-      font-size: 13px;
-      color: var(--text);
-      margin-top: 4px;
-    }
-
-    .feature-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 20px;
-    }
-
-    @media (max-width:640px) {
-      .feature-list {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .feature-list li {
-      font-size: 14px;
-      color: var(--muted);
-      padding-left: 16px;
-      position: relative;
-    }
-
-    .feature-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--amber);
-      font-size: 12px;
-    }
-
-    /* ---------- PROFILE SUMMARY ---------- */
-    .summary-block {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 28px 32px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .summary-block::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--amber), transparent);
-    }
-
-    .summary-block p {
-      color: var(--muted);
-      font-size: 15.5px;
-      line-height: 1.75;
-      max-width: 700px;
-    }
-
-    .summary-block p strong {
-      color: var(--text);
-    }
-
-    /* ---------- EDUCATION ---------- */
-    .edu-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .edu-entry {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 20px;
-      padding: 22px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .edu-entry:first-child {
-      border-top: none;
-    }
-
-    .edu-year {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--amber-dim);
-      padding-top: 2px;
-    }
-
-    .edu-degree {
-      font-weight: 700;
-      font-size: 16px;
-      margin-bottom: 2px;
-    }
-
-    .edu-inst {
-      font-family: var(--mono);
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .edu-note {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    @media (max-width:640px) {
-      .edu-entry {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-    }
-
-    /* ---------- LANGUAGES ---------- */
-    .lang-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .lang-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 16px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 160px;
-    }
-
-    .lang-name {
-      font-weight: 600;
-      font-size: 15px;
-    }
-
-    .lang-level {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    /* ---------- REFERENCES ---------- */
-    .ref-block {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 22px 26px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .ref-block .icon {
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-
-    .ref-block p {
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-
-    /* ---------- DOWNLOAD CV ---------- */
-    .cv-download-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    /* ---------- CERTIFICATIONS ---------- */
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width:640px) {
-      .cert-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .cert-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 16px 18px;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .cert-card .name {
-      font-weight: 600;
-      font-size: 14.5px;
-      margin-bottom: 3px;
-    }
-
-    .cert-card .issuer {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .cert-card .date {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted-dim);
-      white-space: nowrap;
-      padding-top: 2px;
-    }
-
-    /* ---------- ACTIVITY TERMINAL ---------- */
-    .terminal {
-      background: #0d0f13;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .terminal-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--line);
-      background: var(--panel);
-    }
-
-    .terminal-bar span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-
-    .terminal-bar .r {
-      background: #f0654d;
-    }
-
-    .terminal-bar .y {
-      background: #eaa64d;
-    }
-
-    .terminal-bar .g {
-      background: #4ade80;
-    }
-
-    .terminal-bar .title {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-left: 8px;
-    }
-
-    .terminal-body {
-      padding: 20px 22px;
-      font-family: var(--mono);
-      font-size: 13px;
-      color: #a9b1c3;
-    }
-
-    .terminal-body .line {
-      margin-bottom: 9px;
-    }
-
-    .terminal-body .prompt {
-      color: var(--green);
-    }
-
-    .terminal-body .path {
-      color: var(--amber);
-    }
-
-    /* ---------- CONTACT ---------- */
-    .contact-panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 44px 36px;
-      text-align: center;
-    }
-
-    .contact-panel h2 {
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    .contact-panel p {
-      color: var(--muted);
-      max-width: 460px;
-      margin: 0 auto 28px;
-    }
-
-    .contact-grid {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    footer {
-      padding: 30px 0 60px;
-      text-align: center;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted-dim);
-    }
-
-    .fill-in {
-      color: var(--amber-dim);
-      border-bottom: 1px dashed var(--amber-dim);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kishalan Arunasalam",
+    "url": "https://kishalan-portfolio.vercel.app/",
+    "image": "https://kishalan-portfolio.vercel.app/assets/portrait.jpg",
+    "jobTitle": "IT Undergraduate",
+    "description": "B.Sc. (Hons) Information Technology undergraduate at the University of Moratuwa with interests in cybersecurity, secure software development, web technologies, and open-source contributions to WSO2 Agent Manager.",
+    "email": "mailto:arunasalamkishalan@gmail.com",
+    "telephone": "+94743051797",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Batticaloa",
+      "addressCountry": "LK"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Moratuwa"
+    },
+    "sameAs": [
+      "https://github.com/KishaSystems",
+      "https://www.linkedin.com/in/kishalan-arunasalam-239274356/"
+    ],
+    "knowsAbout": [
+      "Cybersecurity",
+      "Digital Forensics",
+      "Secure Software Development",
+      "Web Application Development",
+      "Python",
+      "Open-Source Software",
+      "IoT"
+    ]
+  }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <div class="nav-inner">
-      <div class="brand"><span class="dot"></span> AK_SYSTEMS</div>
-      <nav class="links">
-        <a href="#summary">About</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#project">Project</a>
-        <a href="#certs">Certs</a>
-        <a href="#contact">Contact</a>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8.5 4h-3A1.5 1.5 0 0 0 4 5.5C4 13.5 10.5 20 18.5 20a1.5 1.5 0 0 0 1.5-1.5v-3l-4-1-1.5 2a13 13 0 0 1-6-6L10.5 9l-1-5Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Zm1.8 13.1H3.6V9h3.5v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 6.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3c3.5 2.6 6.4 3.2 8 3.2 0 6.3-2 10.7-8 14.8-6-4.1-8-8.5-8-14.8C5.6 6.2 8.5 5.6 12 3Z"/><path d="m9 12 2 2 4-4.5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 5l-3 14"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12.5 15H17"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3M10 10h4v4h-4z"/></symbol>
+    <symbol id="i-git-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M8 8.5c4 0 5 1.5 8 1.5"/></symbol>
+    <symbol id="i-git-pr" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V9a2 2 0 0 0-2-2h-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8.5 13-1.5 8 5-2.5 5 2.5-1.5-8"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></symbol>
+  </svg>
+
+  <div class="site-bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-a"></div>
+    <div class="bg-glow bg-glow-b"></div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-shell">
+      <a class="brand" href="#home" aria-label="Kishalan Arunasalam — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M9 7v18M9 16.5 18 7M10.5 15 19 25" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2" fill="var(--cyan)"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">KISHALAN<span class="brand-dot">.</span></span>
+          <span class="brand-sub">CYBERSECURITY · WEB DEV</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link is-active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#open-source" class="nav-link" data-section="open-source">Open Source</a>
+        <a href="#certifications" class="nav-link" data-section="certifications">Certifications</a>
+        <a href="#cybersecurity" class="nav-link" data-section="cybersecurity">Cybersecurity</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
       </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-small nav-cv" href="assets/Kishalan_Arunasalam_CV.pdf" download="Kishalan_Arunasalam_CV.pdf">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Download CV</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="icon menu-icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon close-icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="wrap">
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
+    <div class="mobile-menu-inner container">
+      <p class="mobile-menu-label mono">NAVIGATION</p>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#home" class="mobile-nav-link"><span class="mono">01</span>Home</a>
+        <a href="#about" class="mobile-nav-link"><span class="mono">02</span>About</a>
+        <a href="#skills" class="mobile-nav-link"><span class="mono">03</span>Skills</a>
+        <a href="#projects" class="mobile-nav-link"><span class="mono">04</span>Projects</a>
+        <a href="#open-source" class="mobile-nav-link"><span class="mono">05</span>Open Source</a>
+        <a href="#certifications" class="mobile-nav-link"><span class="mono">06</span>Certifications</a>
+        <a href="#cybersecurity" class="mobile-nav-link"><span class="mono">07</span>Cybersecurity</a>
+        <a href="#contact" class="mobile-nav-link"><span class="mono">08</span>Contact</a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <a class="btn btn-primary" href="assets/Kishalan_Arunasalam_CV.pdf" download="Kishalan_Arunasalam_CV.pdf">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          Download CV
+        </a>
+        <div class="mobile-socials">
+          <a href="https://github.com/KishaSystems" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/kishalan-arunasalam-239274356/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+            <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+          </a>
+          <a href="mailto:arunasalamkishalan@gmail.com" aria-label="Send an email">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <main id="main">
     <!-- HERO -->
-    <section class="hero" style="border-bottom:none;">
-      <div class="hero-inner">
-        <div class="hero-content">
-          <div class="status-pill"><span class="dot"></span> OPEN TO BACKEND &amp; SOFTWARE ENGINEERING ROLES</div>
-          <h1>Kishalan <span class="accent">Arunasalam</span></h1>
-          <div class="role-line">backend_developer / software_engineer / cloud_enthusiast<span class="cursor"></span></div>
-          <p class="lede">
-            <strong>BSc (Hons) Information Technology</strong> student at the University of Moratuwa,
-            focused on <strong>software engineering, backend development, cloud platforms, and web applications</strong>.
-            I like building things that work at scale — from clean REST APIs and server-side logic
-            to cloud-connected IoT systems.
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-decoration" aria-hidden="true">
+        <span class="hero-cross hero-cross-a"></span>
+        <span class="hero-cross hero-cross-b"></span>
+        <span class="hero-cross hero-cross-c"></span>
+        <span class="hero-line hero-line-a"></span>
+        <span class="hero-line hero-line-b"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker reveal">
+            <span class="status-pill"><span class="status-dot"></span>INFORMATION TECHNOLOGY UNDERGRADUATE</span>
+            <span class="hero-coord mono">7.7102° N / 81.6924° E</span>
+          </div>
+
+          <h1 class="hero-title reveal" id="hero-title">
+            <span class="hero-title-line">Building <em>Secure</em></span>
+            <span class="hero-title-line">Digital Experiences.</span>
+          </h1>
+
+          <p class="hero-intro reveal">
+            I'm <strong>Kishalan Arunasalam</strong>, an Information Technology undergraduate at the
+            University of Moratuwa, interested in cybersecurity, digital forensics, and secure web
+            application development.
           </p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn primary">Get in touch</a>
-            <a href="#project" class="btn ghost">View project</a>
-            <a href="https://www.linkedin.com/in/kishalan-arunasalam-239274356" class="btn ghost" target="_blank" rel="noopener">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              LinkedIn
+
+          <ul class="interest-grid reveal" aria-label="Core focus areas">
+            <li class="interest"><span class="interest-num mono">01</span><span class="interest-name">CYBERSECURITY</span></li>
+            <li class="interest"><span class="interest-num mono">02</span><span class="interest-name">DIGITAL FORENSICS</span></li>
+            <li class="interest"><span class="interest-num mono">03</span><span class="interest-name">WEB DEVELOPMENT</span></li>
+            <li class="interest"><span class="interest-num mono">04</span><span class="interest-name">OPEN-SOURCE CONTRIBUTIONS</span></li>
+          </ul>
+
+          <div class="hero-actions reveal">
+            <a href="#projects" class="btn btn-primary">
+              Explore My Work
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
             </a>
-            <a href="https://github.com/KishaSystems" class="btn ghost" target="_blank" rel="noopener">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <a href="assets/Kishalan_Arunasalam_CV.pdf" class="btn btn-secondary" download="Kishalan_Arunasalam_CV.pdf">
+              Download CV
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-meta reveal">
+            <a href="https://github.com/KishaSystems" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
               GitHub
             </a>
-          </div>
-          <div class="cv-download-row">
-            <a href="Kishalan_Arunasalam_CV_Final.pdf" download class="btn ghost">⬇ Download CV (PDF)</a>
+            <a href="https://www.linkedin.com/in/kishalan-arunasalam-239274356/" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+              LinkedIn
+            </a>
+            <span class="meta-divider" aria-hidden="true"></span>
+            <span class="meta-location">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              Batticaloa, Sri Lanka
+            </span>
           </div>
         </div>
-        <div class="hero-avatar">
-          <img src="IMG-20250828-WA0060.jpg" alt="Kishalan Arunasalam">
-        </div>
+
+        <aside class="hero-profile reveal" aria-label="Profile summary">
+          <div class="profile-frame">
+            <div class="profile-frame-bar mono">
+              <span>PERSONNEL FILE</span>
+              <span>KA / UOM</span>
+            </div>
+            <div class="profile-photo">
+              <img src="assets/portrait.jpg" alt="Portrait of Kishalan Arunasalam" width="900" height="1120" fetchpriority="high">
+              <span class="profile-scan" aria-hidden="true"></span>
+              <span class="profile-corner profile-corner-tl" aria-hidden="true"></span>
+              <span class="profile-corner profile-corner-tr" aria-hidden="true"></span>
+              <span class="profile-corner profile-corner-bl" aria-hidden="true"></span>
+              <span class="profile-corner profile-corner-br" aria-hidden="true"></span>
+              <span class="profile-photo-tag mono">SECURE BY DESIGN</span>
+            </div>
+            <div class="profile-id">
+              <div>
+                <span class="mono">NAME</span>
+                <strong>Kishalan Arunasalam</strong>
+              </div>
+              <div>
+                <span class="mono">IDENTITY</span>
+                <strong>IT Undergraduate</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-status">
+            <span class="status-led" aria-hidden="true"></span>
+            <div>
+              <span class="mono">CURRENTLY</span>
+              <p>B.Sc. (Hons) Information Technology</p>
+              <span>University of Moratuwa · 2025–2029 (Expected)</span>
+            </div>
+          </div>
+        </aside>
       </div>
-      <div class="stat-row" style="margin-top: 40px;">
-        <div class="stat">
-          <div class="num">5+</div>
-          <div class="label">Certifications</div>
+
+      <div class="container hero-rail reveal">
+        <div class="hero-rail-item">
+          <span class="mono">EDUCATION</span>
+          <strong>University of Moratuwa</strong>
         </div>
-        <div class="stat">
-          <div class="num">1yr+</div>
-          <div class="label">Backend Dev exp.</div>
+        <div class="hero-rail-item">
+          <span class="mono">OPEN SOURCE</span>
+          <strong>WSO2 Agent Manager</strong>
         </div>
-        <div class="stat">
-          <div class="num">1</div>
-          <div class="label">IoT system shipped</div>
+        <div class="hero-rail-item">
+          <span class="mono">CERTIFICATIONS</span>
+          <strong>06 Verified</strong>
         </div>
-        <div class="stat">
-          <div class="num">5</div>
-          <div class="label">TryHackMe rooms</div>
+        <div class="hero-rail-item">
+          <span class="mono">CTF CHALLENGES</span>
+          <strong>04 Events</strong>
         </div>
       </div>
     </section>
 
-    <!-- PROFILE SUMMARY -->
-    <section id="summary">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">About Me</div>
-          <div class="section-title">Profile Summary</div>
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label mono"><span>01</span> / PROFILE</div>
+          <div class="section-heading">
+            <h2 class="section-title" id="about-title">Beyond the Code.</h2>
+            <p class="section-sub">An IT undergraduate focused on cybersecurity, software engineering, and practical security learning.</p>
+          </div>
         </div>
-      </div>
-      <div class="summary-block">
-        <p>
-          <strong>BSc (Hons) Information Technology</strong> student at the University of Moratuwa with a strong interest in
-          <strong>software engineering and backend development</strong>.
-          Hands-on experience in <strong>software development, debugging, cloud platforms, and embedded systems</strong>
-          through academic projects and professional training. Familiar with building and maintaining applications,
-          resolving technical issues, and working collaboratively on team-based software projects.
-        </p>
-      </div>
-    </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Work Log</div>
-          <div class="section-title">Experience</div>
-        </div>
-        <div class="section-tag">chronological, most recent first</div>
-      </div>
-      <div class="log">
-        <div class="log-entry">
-          <div class="log-time">ONGOING<br>1+ YEAR</div>
-          <div class="log-body">
-            <div class="log-role">Backend Developer &amp; IT Support</div>
-            <div class="log-org">Morasprit · Part-time</div>
-            <ul>
-              <li>Contributed to the development and maintenance of web application features, working across backend and frontend components.</li>
-              <li>Implemented new features, resolved bugs, and improved existing functionality based on project requirements.</li>
-              <li>Collaborated with team members during development, debugging, testing, and ongoing application maintenance.</li>
-              <li>Provided technical troubleshooting and support when required alongside software development responsibilities.</li>
+        <div class="about-grid">
+          <aside class="about-aside reveal" aria-label="Academic profile and current focus">
+            <div class="academic-card">
+              <div class="academic-card-head">
+                <span class="mono">ACADEMIC PROFILE</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>
+              </div>
+              <dl class="academic-list">
+                <div><dt class="mono">UNIVERSITY</dt><dd>University of Moratuwa</dd></div>
+                <div><dt class="mono">DEGREE</dt><dd>B.Sc. (Hons) Information Technology</dd></div>
+                <div><dt class="mono">PERIOD</dt><dd>2025–2029</dd></div>
+                <div><dt class="mono">LOCATION</dt><dd>Batticaloa, Sri Lanka</dd></div>
+              </dl>
+            </div>
+
+            <div class="focus-card">
+              <span class="mono">CORE INTERESTS</span>
+              <ul class="focus-list">
+                <li><span aria-hidden="true">01</span>Cybersecurity &amp; digital forensics</li>
+                <li><span aria-hidden="true">02</span>Secure software engineering</li>
+                <li><span aria-hidden="true">03</span>Web application development</li>
+                <li><span aria-hidden="true">04</span>Open-source software collaboration</li>
+              </ul>
+            </div>
+          </aside>
+
+          <div class="about-copy reveal">
+            <p class="about-lead">
+              B.Sc. (Hons) Information Technology undergraduate at the University of Moratuwa with interests in
+              cybersecurity, secure software development and web technologies. Builds practical projects in
+              Python, web development and cybersecurity, and contributes to open-source software through bug
+              fixes and improvements to WSO2 Agent Manager.
+            </p>
+            <p>
+              My focus spans cybersecurity, secure software engineering, and web application development,
+              supported by hands-on Python programming, CTF participation, and automated testing workflows.
+            </p>
+            <p>
+              Through open-source participation and practical security learning, I aim to understand how real
+              systems behave under failure, how authentication and logging flaws emerge, and how disciplined
+              engineering prevents vulnerabilities early in the lifecycle.
+            </p>
+
+            <div class="about-pullquote">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              <p>Security is not a feature added at the end — it is a way of thinking about the whole system.</p>
+            </div>
+
+            <ul class="tag-list about-tags" aria-label="Learning approach">
+              <li>Security-first thinking</li>
+              <li>Open-source collaboration</li>
+              <li>Practical security learning</li>
             </ul>
-          </div>
-        </div>
-        <div class="log-entry">
-          <div class="log-time">2026</div>
-          <div class="log-body">
-            <div class="log-role">Student Volunteer Coordinator</div>
-            <div class="log-org">Fit Sixers Event · University of Moratuwa (with Cambio Software Pvt Ltd)</div>
-            <ul>
-              <li>Coordinated on behalf of Cambio Software for an inter-university event, connecting with students and
-                supporting on-the-ground logistics.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Academic</div>
-          <div class="section-title">Education</div>
-        </div>
-        <div class="section-tag">most recent first</div>
-      </div>
-      <div class="edu-grid">
-        <div class="edu-entry">
-          <div class="edu-year">2023 –<br>PRESENT</div>
-          <div>
-            <div class="edu-degree">BSc (Hons) in Information Technology</div>
-            <div class="edu-inst">University of Moratuwa, Sri Lanka</div>
-            <div class="edu-note">Focus Areas: Software Engineering, Backend Development, Web Applications, API Development, Database Systems, Cloud Computing, DevOps.</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SKILLS -->
-    <section id="skills">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Capabilities</div>
-          <div class="section-title">Skills</div>
+    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label mono"><span>02</span> / CAPABILITIES</div>
+          <div class="section-heading">
+            <h2 class="section-title" id="skills-title">Technical foundation</h2>
+            <p class="section-sub">Grouped by domain, distinguishing practical project experience from introductory exposure.</p>
+          </div>
         </div>
-        <div class="section-tag">grouped by domain</div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-card-top">
+              <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <span class="skill-num mono">01</span>
+            </div>
+            <h3>Cybersecurity</h3>
+            <p class="skill-context">Practical learning &amp; introductory concepts</p>
+            <ul class="tag-list">
+              <li>Security Fundamentals</li>
+              <li>Password-Strength Assessment</li>
+              <li>CTF Practice</li>
+              <li class="tag-exposure">Introductory Threat Modelling</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card-top">
+              <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+              <span class="skill-num mono">02</span>
+            </div>
+            <h3>Programming &amp; Web</h3>
+            <p class="skill-context">Coursework &amp; hands-on projects</p>
+            <ul class="tag-list">
+              <li>Python</li>
+              <li>Programming Fundamentals</li>
+              <li>Web Application Development</li>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li class="tag-exposure">JavaScript Exposure</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card-top">
+              <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-git-branch"/></svg></span>
+              <span class="skill-num mono">03</span>
+            </div>
+            <h3>Tools &amp; DevOps</h3>
+            <p class="skill-context">Applied workflows &amp; testing</p>
+            <ul class="tag-list">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>GitHub Actions</li>
+              <li>CI Workflows</li>
+              <li>pytest</li>
+              <li class="tag-exposure">Docker Exposure</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card-top">
+              <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span>
+              <span class="skill-num mono">04</span>
+            </div>
+            <h3>IoT &amp; Cloud</h3>
+            <p class="skill-context">Team project application</p>
+            <ul class="tag-list">
+              <li>ESP32</li>
+              <li>Sensor Integration and Calibration</li>
+              <li>Firebase</li>
+              <li>Web Dashboard Development</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="skills-note reveal">
+          <span class="mono">NOTE</span>
+          Items marked in subtle dashed borders indicate introductory or exposure-level familiarity rather than production mastery.
+        </p>
       </div>
-      <div class="skill-grid">
-        <div class="skill-card">
-          <h3>Backend Development</h3>
-          <div class="chip-row">
-            <span class="chip">Python</span>
-            <span class="chip">REST APIs</span>
-            <span class="chip">Server-side Dev</span>
-            <span class="chip">SQL Fundamentals</span>
-            <span class="chip">Database Management</span>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label mono"><span>03</span> / FEATURED PROJECTS</div>
+          <div class="section-heading">
+            <h2 class="section-title" id="projects-title">Projects built to learn by doing</h2>
+            <p class="section-sub">Practical builds in cybersecurity environments, Python testing, CI automation, and IoT systems.</p>
           </div>
         </div>
-        <div class="skill-card">
-          <h3>Frontend</h3>
-          <div class="chip-row">
-            <span class="chip">React.js</span>
-            <span class="chip">HTML</span>
-            <span class="chip">CSS</span>
-            <span class="chip">Web Design</span>
-          </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-card-cover">
+              <img src="assets/project-orion-ctf.svg" alt="Illustration of ORION CTF local environment showing five challenge categories connected to a scoring engine" width="1200" height="800" loading="lazy">
+              <span class="project-cover-index mono">PROJECT 01</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-topline">
+                <span class="mono">CYBERSECURITY | PYTHON</span>
+                <span class="project-status"><span class="status-led"></span>11 Challenges</span>
+              </div>
+              <h3>ORION CTF – Local Capture The Flag Environment</h3>
+              <p>
+                Created an offline Capture The Flag platform featuring 11 challenges across Miscellaneous,
+                Cryptography, Digital Forensics, Web and Reverse Engineering. Includes hints, scoring, flag
+                submission and local web challenges.
+              </p>
+              <div class="tag-list">
+                <span>Offline CTF Environment</span>
+                <span>11 Challenges</span>
+                <span>5 Categories</span>
+                <span>Hints &amp; Scoring</span>
+                <span>Local Web Challenges</span>
+              </div>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/KishaSystems/CTF" target="_blank" rel="noopener noreferrer">
+                  View on GitHub
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-card-cover">
+              <img src="assets/project-password.svg" alt="Illustration of the Password Strength Checker evaluating length, case, digits, and symbols with unit tests" width="1200" height="800" loading="lazy">
+              <span class="project-cover-index mono">PROJECT 02</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-topline">
+                <span class="mono">PYTHON | CYBERSECURITY</span>
+                <span class="project-status project-status-neutral">Unit Tested</span>
+              </div>
+              <h3>Password Strength Checker</h3>
+              <p>
+                Built an educational password-strength estimator using password length, uppercase and
+                lowercase characters, numbers, and symbols. Includes unit tests and a static demo interface.
+              </p>
+              <div class="tag-list">
+                <span>Password Assessment</span>
+                <span>Rule-Based Estimation</span>
+                <span>Python</span>
+                <span>Unit Testing</span>
+              </div>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/KishaSystems/password-strength-checker" target="_blank" rel="noopener noreferrer">
+                  View on GitHub
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-card-cover">
+              <img src="assets/project-cicd.svg" alt="Illustration of a GitHub Actions CI workflow configuring Python 3.12 and running pytest" width="1200" height="800" loading="lazy">
+              <span class="project-cover-index mono">PROJECT 03</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-topline">
+                <span class="mono">PYTHON | DEVOPS</span>
+                <span class="project-status"><span class="status-led"></span>GitHub Actions</span>
+              </div>
+              <h3>CI/CD Practice</h3>
+              <p>
+                Created a CI workflow that runs on pushes and pull requests to the main branch, configures
+                Python 3.12, installs dependencies and executes pytest.
+              </p>
+              <div class="tag-list">
+                <span>GitHub Actions</span>
+                <span>Python 3.12</span>
+                <span>Automated Testing</span>
+                <span>pytest</span>
+                <span>Continuous Integration</span>
+              </div>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/KishaSystems/ci-cd-practice" target="_blank" rel="noopener noreferrer">
+                  View on GitHub
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-card-cover">
+              <img src="assets/project-aqi.svg" alt="Illustration of an ESP32 air quality monitoring system with sensors, Firebase cloud storage, and a prediction gauge" width="1200" height="800" loading="lazy">
+              <span class="project-cover-index mono">PROJECT 04</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-topline">
+                <span class="mono">TEAM RED, GROUP 40 — UOM</span>
+                <span class="project-status project-status-neutral">IoT &amp; Cloud</span>
+              </div>
+              <h3>IoT-Based Air Quality Monitoring System</h3>
+              <p>
+                Contributed to an IoT air-quality monitoring project using ESP32 sensors, Firebase storage,
+                a web dashboard and AI/ML-based prediction.
+              </p>
+              <div class="tag-list">
+                <span>ESP32</span>
+                <span>Environmental Sensors</span>
+                <span>Firebase</span>
+                <span>Real-Time Web Dashboard</span>
+                <span>AI/ML Prediction</span>
+              </div>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/KishaSystems/team-red-web" target="_blank" rel="noopener noreferrer">
+                  View web repository
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="skill-card">
-          <h3>Cloud &amp; DevOps</h3>
-          <div class="chip-row">
-            <span class="chip">Firebase</span>
-            <span class="chip">Git / GitHub</span>
-            <span class="chip">DevOps Fundamentals</span>
-            <span class="chip">CI/CD Basics</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>Cybersecurity &amp; Systems</h3>
-          <div class="chip-row">
-            <span class="chip">Secure Coding</span>
-            <span class="chip">Web Security</span>
-            <span class="chip">Penetration Testing Basics</span>
-            <span class="chip">Networking Fundamentals</span>
-            <span class="chip">Windows &amp; Linux</span>
-            <span class="chip">ESP32 / IoT</span>
-            <span class="chip">PCB Design</span>
-          </div>
+
+        <div class="projects-more reveal">
+          <a class="text-link" href="https://github.com/KishaSystems?tab=repositories" target="_blank" rel="noopener noreferrer">
+            Explore all public repositories on GitHub
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- PROJECT -->
-    <section id="project">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Case File</div>
-          <div class="section-title">Featured Project</div>
-        </div>
-        <div class="section-tag">university team project</div>
-      </div>
-      <div class="project-card">
-        <div class="project-header">
-          <div>
-            <h3>IoT-Based Air Quality Monitoring System</h3>
-            <div class="org">Team RED · Group 40 · University of Moratuwa</div>
+    <!-- OPEN SOURCE (WSO2 AGENT MANAGER) -->
+    <section class="section section-alt section-oss" id="open-source" aria-labelledby="oss-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label mono"><span>04</span> / OPEN SOURCE CONTRIBUTION</div>
+          <div class="section-heading">
+            <h2 class="section-title" id="oss-title">Contributing Beyond My Own Projects.</h2>
+            <p class="section-sub">Learning, collaborating and improving real-world open-source software.</p>
           </div>
-          <div class="status-badge">● SYSTEM ONLINE</div>
         </div>
-        <div class="project-body">
-          <p>
-            A real-time air quality monitoring system built on <strong>ESP32</strong>, tracking
-            <strong>CO₂, PM2.5, VOC, NOx, temperature and humidity</strong>. Combines IoT hardware,
-            a custom PCB, cloud storage via Firebase, a live web dashboard, and an AI/ML model —
-            all powered by solar energy.
-          </p>
-          <div class="metric-grid">
-            <div class="metric">
-              <div class="k">Platform</div>
-              <div class="v">ESP32</div>
-            </div>
-            <div class="metric">
-              <div class="k">Sensors</div>
-              <div class="v">CO₂ · PM2.5 · VOC · NOx · Temp · Humidity</div>
-            </div>
-            <div class="metric">
-              <div class="k">Storage</div>
-              <div class="v">Firebase</div>
-            </div>
-            <div class="metric">
-              <div class="k">Power</div>
-              <div class="v">Solar</div>
-            </div>
-            <div class="metric">
-              <div class="k">ML Output</div>
-              <div class="v">Safe / Moderate / Harmful</div>
-            </div>
-            <div class="metric">
-              <div class="k">Team</div>
-              <div class="v">Team RED · Group 40</div>
-            </div>
+
+        <div class="oss-header-card reveal">
+          <div class="oss-identity">
+            <span class="oss-badge mono">WSO2 AGENT MANAGER</span>
+            <p class="oss-repo-meta mono">github.com/wso2/agent-manager · External Contributor (@KishaSystems)</p>
           </div>
-          <ul class="feature-list">
-            <li>Custom PCB design &amp; hardware integration</li>
-            <li>Sensor calibration and data validation</li>
-            <li>Firebase cloud data storage</li>
-            <li>Real-time live web dashboard</li>
-            <li>AI/ML air-quality classification model</li>
-            <li>Safe / Moderate / Harmful output tiers</li>
-            <li>Fully solar-powered operation</li>
-            <li>End-to-end system from hardware to cloud</li>
-          </ul>
+          <div class="oss-header-actions">
+            <a class="btn btn-secondary btn-small" href="https://github.com/wso2/agent-manager" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+              Repository
+            </a>
+            <a class="btn btn-primary btn-small" href="https://github.com/wso2/agent-manager/commits?author=KishaSystems" target="_blank" rel="noopener noreferrer">
+              Commit History
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </div>
         </div>
+
+        <div class="oss-grid">
+          <article class="oss-card reveal">
+            <div class="oss-card-top">
+              <span class="mono">CONTRIBUTION 01 · LLM PROVIDER CONSOLE</span>
+              <span class="oss-status oss-status-fix">Bug Fix</span>
+            </div>
+            <h3>OpenAI Logo Visibility Fix</h3>
+            <p>
+              Contributed a fix to correct OpenAI logo visibility in the LLM provider console's dark mode.
+            </p>
+            <ul class="tag-list">
+              <li>UI Bug Fixing</li>
+              <li>Dark-Mode Consistency</li>
+              <li>Frontend Debugging</li>
+            </ul>
+            <div class="oss-card-footer">
+              <a class="text-link" href="https://github.com/wso2/agent-manager/pull/1826" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-git-pr"/></svg>
+                View PR #1826
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="oss-card reveal">
+            <div class="oss-card-top">
+              <span class="mono">CONTRIBUTION 02 · GENERATED CURL EXAMPLES</span>
+              <span class="oss-status oss-status-fix">Bug Fix</span>
+            </div>
+            <h3>Authentication Header Fix</h3>
+            <p>
+              Contributed a fix to generated cURL examples so they use the configured authentication header.
+            </p>
+            <ul class="tag-list">
+              <li>Authentication Configuration</li>
+              <li>Generated Command Correctness</li>
+              <li>API Integration Consistency</li>
+            </ul>
+            <div class="oss-card-footer">
+              <a class="text-link" href="https://github.com/wso2/agent-manager/pull/1823" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-git-pr"/></svg>
+                View PR #1823
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="oss-card oss-card-review reveal">
+            <div class="oss-card-top">
+              <span class="mono">CONTRIBUTION 03 · SERVICE LOGGING</span>
+              <span class="oss-status oss-status-review">Under Review</span>
+            </div>
+            <h3>Agent Manager Service Logging Improvement</h3>
+            <p>
+              Submitted a service logging improvement accompanied by regression tests.
+            </p>
+            <ul class="tag-list">
+              <li>Service Logging</li>
+              <li>Regression Tests</li>
+              <li>Open Pull Request</li>
+            </ul>
+            <div class="oss-card-footer">
+              <a class="text-link" href="https://github.com/wso2/agent-manager/pull/1914" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-git-pr"/></svg>
+                View PR #1914 (Open)
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="oss-disclaimer reveal">
+          <span class="mono">TRANSPARENCY</span>
+          Contributions made as an independent open-source contributor to WSO2 Agent Manager; not affiliated with or employed by WSO2.
+        </p>
       </div>
     </section>
 
     <!-- CERTIFICATIONS -->
-    <section id="certs">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Verified</div>
-          <div class="section-title">Certifications</div>
-        </div>
-        <div class="section-tag">issuer, then issue date</div>
-      </div>
-      <div class="cert-grid">
-        <div class="cert-card">
-          <div>
-            <div class="name">The Cybersecurity Threat Landscape</div>
-            <div class="issuer">Microsoft</div>
+    <section class="section" id="certifications" aria-labelledby="certifications-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label mono"><span>05</span> / CREDENTIALS</div>
+          <div class="section-heading">
+            <h2 class="section-title" id="certifications-title">Certifications &amp; professional learning</h2>
+            <p class="section-sub">Formal learning across secure software, cybersecurity, and web fundamentals.</p>
           </div>
-          <div class="date">FEB 2026</div>
         </div>
-        <div class="cert-card">
-          <div>
-            <div class="name">Developing Secure Software (LFD121)</div>
-            <div class="issuer">The Linux Foundation</div>
-          </div>
-          <div class="date">AUG 2026</div>
-        </div>
-        <div class="cert-card">
-          <div>
-            <div class="name">Software Engineering and Coding</div>
-            <div class="issuer">IBM</div>
-          </div>
-          <div class="date">AUG 2026</div>
-        </div>
-        <div class="cert-card">
-          <div>
-            <div class="name">Python for Beginners</div>
-            <div class="issuer">University of Moratuwa</div>
-          </div>
-          <div class="date">MAR 2025</div>
-        </div>
-        <div class="cert-card">
-          <div>
-            <div class="name">Web Design for Essentials</div>
-            <div class="issuer">University of Moratuwa</div>
-          </div>
-          <div class="date">MAR 2025</div>
-        </div>
-        <div class="cert-card">
-          <div>
-            <div class="name">BSc (Hons) Information Technology</div>
-            <div class="issuer">University of Moratuwa</div>
-          </div>
-          <div class="date">IN PROGRESS</div>
+
+        <div class="cert-grid">
+          <article class="cert-card reveal">
+            <div class="cert-top">
+              <span class="cert-mark">LF</span>
+              <span class="cert-type mono">CERTIFICATION</span>
+            </div>
+            <h3>Developing Secure Software <span>(LFD121)</span></h3>
+            <div class="cert-meta">
+              <span>The Linux Foundation</span>
+              <time datetime="2026-08">August 2026</time>
+            </div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-top">
+              <span class="cert-mark">IBM</span>
+              <span class="cert-type mono">CERTIFICATION</span>
+            </div>
+            <h3>Software Engineering and Coding</h3>
+            <div class="cert-meta">
+              <span>IBM</span>
+              <time datetime="2026-08">August 2026</time>
+            </div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-top">
+              <span class="cert-mark">ISACA</span>
+              <span class="cert-type mono">SUMMIT</span>
+            </div>
+            <h3>Cyber Summit 2026</h3>
+            <div class="cert-meta">
+              <span>USJ ISACA Student Group</span>
+              <time datetime="2026-06">June 2026</time>
+            </div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-top">
+              <span class="cert-mark">MS</span>
+              <span class="cert-type mono">CERTIFICATION</span>
+            </div>
+            <h3>The Cybersecurity Threat Landscape</h3>
+            <div class="cert-meta">
+              <span>Microsoft</span>
+              <time datetime="2026-02">February 2026</time>
+            </div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-top">
+              <span class="cert-mark">UoM</span>
+              <span class="cert-type mono">CERTIFICATION</span>
+            </div>
+            <h3>Python for Beginners</h3>
+            <div class="cert-meta">
+              <span>University of Moratuwa</span>
+              <time datetime="2025-03">March 2025</time>
+            </div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-top">
+              <span class="cert-mark">UoM</span>
+              <span class="cert-type mono">CERTIFICATION</span>
+            </div>
+            <h3>Web Design for Essentials</h3>
+            <div class="cert-meta">
+              <span>University of Moratuwa</span>
+              <time datetime="2025-03">March 2025</time>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- LANGUAGES -->
-    <section id="languages">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Communication</div>
-          <div class="section-title">Languages</div>
-        </div>
-      </div>
-      <div class="lang-row">
-        <div class="lang-card">
-          <div class="lang-name">English</div>
-          <div class="lang-level">Professional</div>
-        </div>
-        <div class="lang-card">
-          <div class="lang-name">Tamil</div>
-          <div class="lang-level">Native</div>
-        </div>
-        <div class="lang-card">
-          <div class="lang-name">Sinhala</div>
-          <div class="lang-level">Conversational</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACTIVITY LOG -->
-    <section id="activity">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Ongoing</div>
-          <div class="section-title">Training &amp; Activity Log</div>
-        </div>
-        <div class="section-tag">competitions, training, events</div>
-      </div>
-      <div class="terminal">
-        <div class="terminal-bar">
-          <span class="r"></span><span class="y"></span><span class="g"></span>
-          <span class="title">activity_log.sh</span>
-        </div>
-        <div class="terminal-body">
-          <div class="line"><span class="prompt">$</span> run <span
-              class="path">tryhackme/pentesting-fundamentals</span> — completed</div>
-          <div class="line"><span class="prompt">$</span> run <span
-              class="path">tryhackme/offensive-security-intro</span> — completed</div>
-          <div class="line"><span class="prompt">$</span> run <span class="path">tryhackme/sql-injection</span> —
-            completed</div>
-          <div class="line"><span class="prompt">$</span> run <span
-              class="path">tryhackme/ai-threat-modelling-assessment</span> — completed</div>
-          <div class="line"><span class="prompt">$</span> run <span
-              class="path">tryhackme/ai-security-path-ticketing-event</span> — completed</div>
-          <div class="line"><span class="prompt">$</span> join <span class="path">operation-heist-2026/ctf</span> —
-            participant, HACK KAP (PVT) LTD</div>
-          <div class="line"><span class="prompt">$</span> attend <span class="path">cyber-summit-2026</span> — USJ ISACA
-            Student Group, Jun 2026</div>
-          <div class="line"><span class="prompt">$</span> attend <span
-              class="path">deploy-sprint-devops-hackathon-2026</span> — Knurdz &amp; Leo Club, Univ. of Moratuwa</div>
-          <div class="line"><span class="prompt">$</span> result <span class="path">cryptx-2.0</span> — Top Performer,
-            Univ. of Sri Jayewardenepura</div>
-          <div class="line"><span class="prompt">$</span> mv <span class="path">volunteer/fit-sixers-event</span> — Student Coordinator, Univ. of Moratuwa &amp; Cambio Software Pvt Ltd</div>
-          <div class="line"><span class="prompt">$</span><span class="cursor"
-              style="display:inline-block;width:8px;height:14px;background:#4ade80;margin-left:6px;vertical-align:middle;animation:blink 1s step-end infinite;"></span>
+    <!-- CYBERSECURITY ACTIVITIES -->
+    <section class="section section-alt section-security" id="cybersecurity" aria-labelledby="cybersecurity-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label mono"><span>06</span> / CYBERSECURITY ACTIVITIES</div>
+          <div class="section-heading">
+            <h2 class="section-title" id="cybersecurity-title">Hands-On Security Learning.</h2>
+            <p class="section-sub">Practical exposure through Capture The Flag challenges and guided security assessment rooms.</p>
           </div>
         </div>
+
+        <div class="security-banner reveal">
+          <div class="security-banner-mark" aria-hidden="true">
+            <svg class="icon"><use href="#i-terminal"/></svg>
+          </div>
+          <div class="security-banner-copy">
+            <span class="mono">SECURITY LOG / 2026</span>
+            <p>Verified participation in university and industry CTF competitions alongside structured threat-modelling practice.</p>
+          </div>
+          <div class="security-banner-signal" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="ctf-grid">
+          <article class="ctf-card reveal">
+            <div class="ctf-top">
+              <span class="mono">CTF / 01</span>
+              <span class="ctf-badge">CTF Challenge</span>
+            </div>
+            <h3>CipherHunt '26</h3>
+            <p class="ctf-role">CTF Challenge</p>
+            <div class="ctf-meta">
+              <span>UOK ISACA Student Group</span>
+              <span>University of Kelaniya</span>
+              <time datetime="2026-11">November 2026</time>
+            </div>
+          </article>
+
+          <article class="ctf-card reveal">
+            <div class="ctf-top">
+              <span class="mono">CTF / 02</span>
+              <span class="ctf-badge">CTF Challenge</span>
+            </div>
+            <h3>ANIMUS 1.0</h3>
+            <p class="ctf-role">CTF Challenge</p>
+            <div class="ctf-meta">
+              <span>Computer Science Students' Community (CSSC)</span>
+              <span>University of Ruhuna</span>
+              <time datetime="2026-07">July 2026</time>
+            </div>
+          </article>
+
+          <article class="ctf-card reveal">
+            <div class="ctf-top">
+              <span class="mono">CTF / 03</span>
+              <span class="ctf-badge">CTF Challenge</span>
+            </div>
+            <h3>Operation Heist 2026</h3>
+            <p class="ctf-role">CTF Challenge</p>
+            <div class="ctf-meta">
+              <span>HACK KAP (PVT) LTD</span>
+              <time datetime="2026">2026</time>
+            </div>
+          </article>
+
+          <article class="ctf-card ctf-card-recognition reveal">
+            <div class="ctf-top">
+              <span class="mono">CTF / 04</span>
+              <span class="ctf-badge ctf-badge-recognition">Top Performer</span>
+            </div>
+            <h3>CryptX 2.0</h3>
+            <p class="ctf-role">Top Performer</p>
+            <div class="ctf-meta">
+              <span>University of Sri Jayewardenepura</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="training-card reveal">
+          <div class="training-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-lock"/></svg>
+          </div>
+          <div class="training-copy">
+            <span class="mono">TRYHACKME</span>
+            <h3>AI Threat Modelling Assessment</h3>
+            <p>Completed AI Threat Modelling Assessment room.</p>
+          </div>
+          <span class="training-status"><span class="status-led"></span>Completed</span>
+        </div>
       </div>
     </section>
 
-    <!-- REFERENCES -->
-    <section id="references">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Verified</div>
-          <div class="section-title">References</div>
+    <!-- LEADERSHIP -->
+    <section class="section" id="leadership" aria-labelledby="leadership-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label mono"><span>07</span> / LEADERSHIP</div>
+          <div class="section-heading">
+            <h2 class="section-title" id="leadership-title">Leadership &amp; volunteering</h2>
+            <p class="section-sub">Contributing to student communities through representation and event coordination.</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-date mono">MAY 2025 – MAY 2026</div>
+            <div class="timeline-marker" aria-hidden="true"><span></span></div>
+            <div class="timeline-content">
+              <span class="timeline-role mono">CLASS REPRESENTATIVE</span>
+              <h3>Programming Fundamentals</h3>
+              <p>University of Moratuwa</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-date mono">APRIL – OCTOBER 2026</div>
+            <div class="timeline-marker" aria-hidden="true"><span></span></div>
+            <div class="timeline-content">
+              <span class="timeline-role mono">ORGANIZING COMMITTEE VOLUNTEER</span>
+              <h3>Delegate Handling</h3>
+              <p>IEEE WIE Student Branch Affinity Group, University of Moratuwa</p>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="ref-block">
-        <div class="icon">📋</div>
-        <p>Professional and academic references are <strong>available upon request</strong>. Please reach out via the
-          contact section below or connect on LinkedIn.</p>
+    </section>
+
+    <!-- CAREER ALIGNMENT -->
+    <section class="section section-alt" id="alignment" aria-labelledby="alignment-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label mono"><span>08</span> / INTERNSHIP ALIGNMENT</div>
+          <div class="section-heading">
+            <h2 class="section-title" id="alignment-title">Where My Interests Meet Cybersecurity.</h2>
+            <p class="section-sub">How my current academic, software, and open-source foundation aligns with digital forensics and web application security.</p>
+          </div>
+        </div>
+
+        <div class="alignment-grid">
+          <article class="alignment-card reveal">
+            <div class="alignment-card-head">
+              <span class="mono">FOUNDATION</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            </div>
+            <h3>What I bring</h3>
+            <ul class="alignment-list">
+              <li>Information Technology academic background</li>
+              <li>Secure software development learning</li>
+              <li>WSO2 open-source bug fixes</li>
+              <li>Python programming</li>
+              <li>CTF participation</li>
+              <li>Introductory threat modelling</li>
+              <li>Web application development</li>
+              <li>Git and CI/CD exposure</li>
+              <li>Practical debugging and testing</li>
+            </ul>
+          </article>
+
+          <article class="alignment-card alignment-card-growth reveal">
+            <div class="alignment-card-head">
+              <span class="mono">GROWTH AREAS</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>
+            </div>
+            <h3>What I want to develop</h3>
+            <ul class="alignment-list">
+              <li>Digital forensic investigations</li>
+              <li>Evidence analysis and handling</li>
+              <li>Web application security assessments</li>
+              <li>Vulnerability identification</li>
+              <li>Cybersecurity automation</li>
+              <li>Security operations</li>
+              <li>Technical documentation</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="alignment-cta reveal">
+          <p>Interested in building safer digital systems.</p>
+          <a class="btn btn-primary btn-small" href="#contact">
+            Get in touch
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" style="border-bottom:none;">
-      <div class="contact-panel">
-        <div class="eyebrow">Uplink</div>
-        <h2>Let's talk</h2>
-        <p>
-          Open to backend development and software engineering roles. Reach out directly, or connect on LinkedIn or GitHub.
-        </p>
-        <div class="contact-grid">
-          <a href="mailto:arunasalamkishalan@gmail.com" class="btn primary">✉ arunasalamkishalan@gmail.com</a>
-          <a href="tel:+94743051797" class="btn ghost">📞 +94 74 305 1797</a>
-          <a href="https://www.linkedin.com/in/kishalan-arunasalam-239274356" class="btn ghost" target="_blank" rel="noopener">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://github.com/KishaSystems" class="btn ghost" target="_blank" rel="noopener">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            GitHub
-          </a>
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-main">
+            <div class="section-label mono"><span>09</span> / CONTACT</div>
+            <h2 class="section-title" id="contact-title">Let's Connect.</h2>
+            <p class="contact-intro">
+              I'm interested in connecting with people working in cybersecurity, digital forensics,
+              open-source software and secure application development.
+            </p>
+
+            <div class="contact-email-block">
+              <span class="mono">EMAIL</span>
+              <div class="contact-email-row">
+                <a href="mailto:arunasalamkishalan@gmail.com">arunasalamkishalan@gmail.com</a>
+                <button class="copy-btn" type="button" id="copyEmail" data-copy="arunasalamkishalan@gmail.com" aria-label="Copy email address">
+                  <svg class="icon copy-default" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <svg class="icon copy-success" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="contact-details">
+              <a href="tel:+94743051797"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+94743051797</a>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Batticaloa, Sri Lanka</span>
+            </div>
+          </div>
+
+          <div class="contact-side">
+            <span class="mono contact-side-label">DIRECT LINKS</span>
+            <a class="contact-link-card" href="https://www.linkedin.com/in/kishalan-arunasalam-239274356/" target="_blank" rel="noopener noreferrer">
+              <span class="contact-link-icon"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></span>
+              <span><strong>LinkedIn</strong><small>Professional profile</small></span>
+              <svg class="icon contact-link-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+            <a class="contact-link-card" href="https://github.com/KishaSystems" target="_blank" rel="noopener noreferrer">
+              <span class="contact-link-icon"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></span>
+              <span><strong>GitHub</strong><small>Code &amp; open-source work</small></span>
+              <svg class="icon contact-link-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+            <a class="contact-link-card" href="mailto:arunasalamkishalan@gmail.com">
+              <span class="contact-link-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <span><strong>Email</strong><small>arunasalamkishalan@gmail.com</small></span>
+              <svg class="icon contact-link-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+            <div class="contact-availability">
+              <span class="status-led" aria-hidden="true"></span>
+              <span>Seeking internship opportunities in cybersecurity, digital forensics &amp; secure web development.</span>
+            </div>
+          </div>
         </div>
-        <p style="margin-top:20px; font-size:13px;">📍 Murugan Kovil Road, Kiran, Batticaloa, Sri Lanka</p>
       </div>
     </section>
+  </main>
 
-  </div>
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#home" aria-label="Kishalan Arunasalam — home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M9 7v18M9 16.5 18 7M10.5 15 19 25" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2" fill="var(--cyan)"/></svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">KISHALAN<span class="brand-dot">.</span></span>
+            <span class="brand-sub">CYBERSECURITY · WEB DEV</span>
+          </span>
+        </a>
+        <p>IT Undergraduate | Cybersecurity | Web Development</p>
+        <p class="footer-location">Batticaloa, Sri Lanka · UTC+05:30</p>
+      </div>
 
-  <footer>
-    Kishalan Arunasalam · Batticaloa, Sri Lanka · built &amp; maintained like a system worth trusting
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <span class="mono">SECTIONS</span>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#open-source">Open Source</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#cybersecurity">Cybersecurity</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-social">
+        <span class="mono">ELSEWHERE</span>
+        <a href="https://github.com/KishaSystems" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/kishalan-arunasalam-239274356/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        <a href="mailto:arunasalamkishalan@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> Kishalan Arunasalam. All rights reserved.</p>
+      <a class="back-to-top" href="#home">
+        Back to top
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+      </a>
+    </div>
   </footer>
 
+  <script src="script.js" defer></script>
 </body>
-
 </html>
